@@ -1,0 +1,19 @@
+kind: python_service
+id: common.connectors.rabbitmq.get
+name: RabbitMQ — Get
+description: Get a single message from a queue (basic.get).
+script: connectors/rabbitmq/operations/get/get.py
+input:
+  rabbitmq_alias: { type: string, required: true, description: RabbitMQ connector instance alias. }
+  queue: { type: string, required: true, description: Queue name. }
+  auto_ack: { type: boolean, required: false, default: true, description: Acknowledge automatically. }
+output:
+  message: { type: any }
+  empty: { type: boolean }
+  delivery_tag: { type: integer }
+ui:
+  mode: form
+  operation: get
+  fields:
+    - { name: queue, label: Queue, type: text, required: true }
+    - { name: auto_ack, label: Auto ack, type: checkbox, default: true }

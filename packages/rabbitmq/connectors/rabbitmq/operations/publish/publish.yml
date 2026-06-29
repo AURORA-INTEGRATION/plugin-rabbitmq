@@ -1,0 +1,21 @@
+kind: python_service
+id: common.connectors.rabbitmq.publish
+name: RabbitMQ — Publish
+description: Publish a message to an exchange/routing key.
+script: connectors/rabbitmq/operations/publish/publish.py
+input:
+  rabbitmq_alias: { type: string, required: true, description: RabbitMQ connector instance alias. }
+  exchange: { type: string, required: false, default: "", description: Exchange (empty = default). }
+  routing_key: { type: string, required: true, description: Routing key (or queue name on default exchange). }
+  body: { type: any, required: true, description: Message body (string/bytes/object). }
+output:
+  exchange: { type: string }
+  routing_key: { type: string }
+  ok: { type: boolean }
+ui:
+  mode: form
+  operation: publish
+  fields:
+    - { name: exchange, label: Exchange, type: text }
+    - { name: routing_key, label: Routing key, type: text, required: true }
+    - { name: body, label: Body, type: code }

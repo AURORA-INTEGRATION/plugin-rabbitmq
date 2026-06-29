@@ -1,0 +1,45 @@
+kind: connector
+id: common.connectors.rabbitmq
+type: rabbitmq
+name: RabbitMQ
+description: RabbitMQ — publish and get messages (pika, AMQP 0-9-1).
+icon: Radio
+fields:
+  url:
+    type: string
+    required: false
+    secret: true
+    description: AMQP URI (amqp://user:pass@host:5672/vhost). If set, host/port/... are ignored.
+  host:
+    type: string
+    required: false
+    description: Host (when no url).
+  port:
+    type: integer
+    required: false
+    default: 5672
+    description: Port.
+  username:
+    type: string
+    required: false
+    description: Username.
+  password:
+    type: string
+    required: false
+    secret: true
+    description: Password.
+  vhost:
+    type: string
+    required: false
+    default: "/"
+    description: Virtual host.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/rabbitmq/client.py
+operations:
+  - common.connectors.rabbitmq.publish
+  - common.connectors.rabbitmq.get
+ui:
+  color: "#ff6600"
+  group: Messaging
+  menu: RabbitMQ
